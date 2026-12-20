@@ -17,23 +17,9 @@ const API_URL = (typeof window !== 'undefined' && window.CROPIQ_API_URL)
     : "https://smart-crop-advisory-system-2.onrender.com";
 
 
-// =======================
-// 🔑 AUTH HEADER HELPER
-// =======================
+// Public farmer features do not require an account.
 function getAuthHeaders(includeJson = true) {
-  const token = (typeof getToken === 'function') ? getToken() : '';
-  const headers = {};
-  if (includeJson) headers['Content-Type'] = 'application/json';
-  if (token) headers['Authorization'] = `Bearer ${token}`;
-  return headers;
-}
-
-function handleAuthError(status) {
-  if (status === 401) {
-    if (typeof clearSession === 'function') clearSession();
-    if (typeof showSignInBtnInNavbar === 'function') showSignInBtnInNavbar();
-    showLoginModal();
-  }
+  return includeJson ? { 'Content-Type': 'application/json' } : {};
 }
 
 // =======================
@@ -79,12 +65,6 @@ async function fetchWithRetry(url, options, retries = 6, delay = 6000) {
 
       clearTimeout(timeout);
 
-      // Handle auth error — don't retry
-      if (response.status === 401) {
-        handleAuthError(401);
-        throw new Error('Session expired. Please sign in again.');
-      }
-
       if (response.status === 429) {
         const body = await response.json().catch(() => ({}));
         throw new Error(body.detail || 'Too many requests. Please wait a moment and try again.');
@@ -112,12 +92,7 @@ async function handlePredict() {
   const btn = document.getElementById('predictBtn');
   if (btn.disabled) return;
 
-  if (!isLoggedIn()) {
-    showLoginModal();
-    return;
-  }
-
-  const n    = parseFloat(document.getElementById('nitrogen').value);
+const n    = parseFloat(document.getElementById('nitrogen').value);
   const p    = parseFloat(document.getElementById('phosphorus').value);
   const k    = parseFloat(document.getElementById('potassium').value);
   const temp = parseFloat(document.getElementById('temperature').value);
@@ -179,7 +154,7 @@ async function handlePredict() {
     console.error(err);
 
     if (err.message.includes('Session expired')) {
-      showError('Session expired. Please sign in again.');
+      showError('Request could not be completed. Please try again.');
     } else if (err.name === 'AbortError') {
       showError('Server taking too long... please retry.');
     } else if (err.message.includes('Failed to fetch')) {
@@ -368,26 +343,6 @@ function hideError() {
   const banner = document.getElementById('errorBanner');
   if (msgEl) msgEl.innerText = '';
   if (banner) banner.style.display = 'none';
-}
-
-// =======================
-// 🔑 LOGIN MODAL HELPERS
-// =======================
-function showLoginModal() {
-  const modal = document.getElementById('loginRequiredModal');
-  if (modal) modal.classList.add('open');
-}
-
-function closeLoginRequiredModal() {
-  const modal = document.getElementById('loginRequiredModal');
-  if (modal) modal.classList.remove('open');
-}
-
-function closeLoginModalOnOverlay(e) {
-  const modal = document.getElementById('loginRequiredModal');
-  if (modal && e.target === modal) {
-    closeLoginRequiredModal();
-  }
 }
 
 // =======================
@@ -1073,12 +1028,7 @@ function clearDiseaseTab() {
 async function submitDiseaseDiagnosis() {
   if (!selectedDiseaseFile) return;
 
-  if (!isLoggedIn()) {
-    showLoginModal();
-    return;
-  }
-
-  const btn = document.getElementById('diagnoseBtn');
+const btn = document.getElementById('diagnoseBtn');
   const spinner = document.getElementById('diagnoseSpinner');
   btn.disabled = true;
   if (spinner) spinner.style.display = 'inline-flex';
@@ -1219,12 +1169,7 @@ function renderMandiList(prices) {
 }
 
 async function fetchMandiPrices() {
-  if (!isLoggedIn()) {
-    showLoginModal();
-    return;
-  }
-
-  const grid = document.getElementById('mandiPricesGrid');
+const grid = document.getElementById('mandiPricesGrid');
   const loadingDiv = document.createElement('div');
   loadingDiv.style.cssText = 'grid-column:1/-1; text-align:center; padding:40px; color:var(--gray-500); font-weight:600;';
   loadingDiv.textContent = 'Loading fresh market feeds... ⏳';
@@ -1342,8 +1287,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('cancelDiseaseBtn')?.addEventListener('click', clearDiseaseTab);
   document.getElementById('speakDiseaseBtn')?.addEventListener('click', () => speakText('diseaseResultCard'));
   document.getElementById('refreshMandiBtn')?.addEventListener('click', fetchMandiPrices);
-  document.getElementById('loginRequiredModal')?.addEventListener('click', closeLoginModalOnOverlay);
-  document.getElementById('closeLoginModalBtn')?.addEventListener('click', closeLoginRequiredModal);
+document.getElementById('closeLoginModalBtn')?.addEventListener('click', closeLoginRequiredModal);
 
   // Load language settings
   const cachedLang = localStorage.getItem('cropiq_lang') || 'en';
