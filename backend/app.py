@@ -834,7 +834,7 @@ def generate_advisory(crop_key: str, actual_n: float, actual_p: float, actual_k:
 # CROP PREDICT (protected)
 # =========================
 @app.post("/predict")
-def predict(data: CropInput, current_user: dict = Depends(get_current_user)):
+def predict(data: CropInput):
     load_model()
 
     try:
@@ -871,7 +871,7 @@ def predict(data: CropInput, current_user: dict = Depends(get_current_user)):
                        (user_email, N, P, K, temperature, humidity, ph, rainfall, top_crop, confidence)
                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                     (
-                        current_user["sub"],
+                        None,
                         data.N, data.P, data.K,
                         data.temperature, data.humidity,
                         data.ph, data.rainfall,
@@ -895,7 +895,7 @@ def predict(data: CropInput, current_user: dict = Depends(get_current_user)):
 # FERTILIZER & WATER (protected + typed)
 # =========================
 @app.post("/fertilizer")
-def fertilizer(data: FertilizerInput, _current_user: dict = Depends(get_current_user)):
+def fertilizer(data: FertilizerInput):
     fertilizer_map = {
         "rice": "Urea + DAP",
         "wheat": "Urea + Potash",
@@ -909,7 +909,7 @@ def fertilizer(data: FertilizerInput, _current_user: dict = Depends(get_current_
 
 
 @app.post("/water")
-def water(data: WaterInput, _current_user: dict = Depends(get_current_user)):
+def water(data: WaterInput):
     if data.rainfall > 200:
         advice = "No irrigation needed"
     elif data.rainfall < 100:
@@ -1095,7 +1095,7 @@ async def _read_upload_bounded(upload: UploadFile, max_bytes: int) -> bytes:
 @app.post("/api/disease/predict")
 async def predict_disease(
     file: UploadFile = File(...),
-    _current_user: dict = Depends(get_current_user),
+
 ):
     if not file or not file.filename:
         raise HTTPException(status_code=400, detail="No image file uploaded.")
@@ -1138,7 +1138,7 @@ async def predict_disease(
 # MANDI MARKET PRICES (protected)
 # =========================
 @app.get("/market-prices")
-def get_market_prices(_current_user: dict = Depends(get_current_user)):
+def get_market_prices():
     prices = [
         {"commodity": "Wheat (Kanak)", "mandi": "Khanna Mandi", "state": "Punjab", "min": 2400, "max": 2550, "avg": 2480, "trend": "up"},
         {"commodity": "Paddy (Dhan)", "mandi": "Gondal Mandi", "state": "Gujarat", "min": 2100, "max": 2300, "avg": 2220, "trend": "down"},
