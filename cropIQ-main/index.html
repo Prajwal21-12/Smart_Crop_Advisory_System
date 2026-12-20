@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Crop Advisory System</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#16a34a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="style.css?v=5.0.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ======================== NAVBAR ======================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="18" fill="var(--green-600)"/>
+            <path d="M18 8C18 8 10 14 10 20C10 24.4 13.6 28 18 28C22.4 28 26 24.4 26 20C26 14 18 8 18 8Z" fill="white" opacity="0.9"/>
+            <path d="M18 14V28" stroke="var(--green-600)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M18 20L14 16" stroke="var(--green-600)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M18 22L22 18" stroke="var(--green-600)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">CropIQ</span>
+      </a>
+      <div class="nav-links">
+        <select id="langSelect" class="lang-select" style="margin-right: 8px; height: 32px; border-radius: 6px; border: 1.5px solid var(--gray-200); font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; color: var(--gray-700); background: #fff; cursor: pointer; padding: 0 8px; outline: none; transition: border-color 0.2s;">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="pb">ਪੰਜਾਬੀ</option>
+        </select>
+        <a href="#predict">Predict</a>
+        <a href="#results">Results</a>
+        <a href="#footer">About</a>
+        <a href="https://github.com/LexonPro/cropIQ" target="_blank" rel="noopener noreferrer" class="nav-cta">GitHub ↗</a>
+      </div>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div style="padding: 10px 0; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; justify-content: space-between;">
+        <span style="font-size:0.9rem; font-weight:600; color:var(--gray-600);">Language / भाषा</span>
+        <select id="mobileLangSelect" class="lang-select" style="height:32px; font-size:0.8rem; border-radius:6px; border:1px solid var(--gray-200); padding:0 8px; background:#fff;">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="pb">ਪੰਜਾਬੀ</option>
+        </select>
+      </div>
+      <a href="#predict">Predict</a>
+      <a href="#results">Results</a>
+      <a href="#footer">About</a>
+      <a href="https://github.com/LexonPro/cropIQ" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <!-- ======================== HERO ======================== -->
+  <section class="hero">
+    <div class="hero-bg-decor">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered Agriculture
+      </div>
+      <h1 class="hero-title">
+        Smart Crop<br />
+        <em>Advisory</em> System
+      </h1>
+      <p class="hero-subtitle">
+        AI-powered crop, fertilizer, and irrigation recommendations<br class="hide-sm" />
+        — tailored to your soil and climate conditions.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">98%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">50+</span>
+          <span class="stat-label">Crop Types</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">Real-time</span>
+          <span class="stat-label">Predictions</span>
+        </div>
+      </div>
+      <a href="#predict" class="hero-cta">
+        Start Predicting
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="instrument-readout-panel">
+        <div class="panel-header">
+          <span class="panel-status-dot"></span>
+          <span class="panel-title-text">SYSTEM INSTRUMENTATION v4.0.1</span>
+        </div>
+        <div class="panel-grid">
+          <div class="panel-item">
+            <span class="panel-item-label">SOIL HEALTH</span>
+            <span class="panel-item-value value-mono">OPTIMAL</span>
+          </div>
+          <div class="panel-item">
+            <span class="panel-item-label">WEATHER FEED</span>
+            <span class="panel-item-value value-mono">27.4°C / 72%</span>
+          </div>
+          <div class="panel-item">
+            <span class="panel-item-label">NPK CONC.</span>
+            <span class="panel-item-value value-mono">90 - 42 - 43</span>
+          </div>
+          <div class="panel-item">
+            <span class="panel-item-label">ACCURACY</span>
+            <span class="panel-item-value value-mono">98.42%</span>
+          </div>
+          <div class="panel-item">
+            <span class="panel-item-label">SENSOR STABILITY</span>
+            <span class="panel-item-value value-mono">ACTIVE (100%)</span>
+          </div>
+        </div>
+        <div class="panel-footer-blueprint">
+          <svg class="blueprint-vector" viewBox="0 0 100 20">
+            <path d="M0,10 L30,10 L35,5 L40,15 L45,10 L100,10" stroke="rgba(242, 167, 59, 0.4)" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== MAIN ======================== -->
+  <main class="main-section" id="predict">
+
+    <!-- Tab Bar Controller -->
+    <div class="tabs-nav-container" style="display: flex; justify-content: center; gap: 16px; margin-bottom: 40px; flex-wrap: wrap;">
+      <button class="tab-btn active" type="button" id="soil-tab-btn">🌱 Soil Advisor</button>
+      <button class="tab-btn" type="button" id="disease-tab-btn">🔍 Leaf Diagnosis</button>
+      <button class="tab-btn" type="button" id="mandi-tab-btn">📈 Mandi Prices</button>
+    </div>
+
+    <!-- Soil Advisor Tab Content Wrapper -->
+    <div id="soilTabContent" class="tab-content">
+      <div class="container">
+        <div class="soil-strata-marker"></div>
+        <div class="section-label">Step 01 — Input Parameters</div>
+      <h2 class="section-title">Enter Soil & Climate Data</h2>
+      <p class="section-sub">Provide your soil nutrient levels and current climate conditions for accurate crop recommendations.</p>
+
+      <style>
+        @keyframes scanSweeper {
+          0% { top: 0%; }
+          50% { top: 100%; }
+          100% { top: 0%; }
+        }
+        .field-pulse {
+          animation: inputPulse 0.4s ease 2;
+        }
+        @keyframes inputPulse {
+          0%, 100% { border-color: var(--gray-200); box-shadow: none; }
+          50% { border-color: var(--green-500); box-shadow: 0 0 8px rgba(34,197,94,0.2); }
+        }
+      </style>
+
+      <div class="form-card" id="formCard" style="position:relative;">
+        
+        <!-- Scanner Overlay -->
+        <div class="scanner-overlay" id="scannerOverlay" style="display:none; position:absolute; inset:0; background:rgba(22,163,74,0.04); z-index:10; pointer-events:none; border-radius:var(--radius-xl); overflow:hidden;">
+          <div class="scanner-line" style="width:100%; height:4px; background:linear-gradient(to right, transparent, var(--green-500), transparent); box-shadow:0 0 12px var(--green-500); position:absolute; top:0; animation:scanSweeper 2s linear infinite;"></div>
+        </div>
+
+        <!-- IoT Probe & GPS weather Panel -->
+        <div class="iot-probe-controller" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--gray-200);">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background:var(--green-50); color:var(--green-600); flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px; height:20px; stroke-linecap:round; stroke-linejoin:round;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </span>
+            <div>
+              <h4 style="font-family:var(--font-display); font-weight:700; font-size:0.95rem; color:var(--gray-900);">Hardware IoT Soil Probe & Weather Panel</h4>
+              <p style="font-size:0.75rem; color:var(--gray-400);">Simulate chemical sensors or fetch active meteorological forecasts</p>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn-reset" id="weatherBtn" type="button" style="height:36px; padding:0 12px; font-size:0.82rem; border-radius:8px; display:inline-flex; align-items:center; gap:6px; margin:0; border:1.5px solid var(--gray-200); color:var(--gray-700); background:#fff; font-weight:600; cursor:pointer; transition:0.2s;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px; height:14px; stroke-linecap:round; stroke-linejoin:round;"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+              GPS Weather
+            </button>
+            <span style="color:var(--gray-300);">|</span>
+            <select id="soilPreset" style="height:36px; padding:0 12px; border-radius:8px; border:1.5px solid var(--gray-200); background:var(--gray-50); font-family:var(--font-body); font-size:0.82rem; color:var(--gray-700); outline:none; cursor:pointer; transition:border-color var(--transition);">
+              <option value="balanced">Balanced Loamy Soil</option>
+              <option value="acidic_dry">Acidic Arid Soil</option>
+              <option value="nitrogen_deficient">Nitrogen Deficient Clay</option>
+              <option value="alkaline_potash">Alkaline Volcanic Soil</option>
+            </select>
+            <button class="btn-predict" id="probeBtn" type="button" style="height:36px; padding:0 16px; font-size:0.82rem; border-radius:8px; display:inline-flex; align-items:center; gap:6px; box-shadow:none; margin:0; font-weight:600; cursor:pointer;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px; height:14px; stroke-linecap:round; stroke-linejoin:round;"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/></svg>
+              Scan Probe
+            </button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+
+          <!-- N -->
+          <div class="form-group">
+            <label for="nitrogen">
+              <span class="field-icon n-icon">N</span>
+              Nitrogen (N)
+            </label>
+            <div class="input-wrap">
+              <input type="number" id="nitrogen" name="nitrogen" placeholder="e.g. 90" min="0" max="300" step="0.1" />
+              <span class="unit-badge">mg/kg</span>
+            </div>
+            <span class="field-hint" id="hintN">Typical range: 0 – 300</span>
+          </div>
+
+          <!-- P -->
+          <div class="form-group">
+            <label for="phosphorus">
+              <span class="field-icon p-icon">P</span>
+              Phosphorus (P)
+            </label>
+            <div class="input-wrap">
+              <input type="number" id="phosphorus" name="phosphorus" placeholder="e.g. 42" min="0" max="300" step="0.1" />
+              <span class="unit-badge">mg/kg</span>
+            </div>
+            <span class="field-hint" id="hintP">Typical range: 0 – 300</span>
+          </div>
+
+          <!-- K -->
+          <div class="form-group">
+            <label for="potassium">
+              <span class="field-icon k-icon">K</span>
+              Potassium (K)
+            </label>
+            <div class="input-wrap">
+              <input type="number" id="potassium" name="potassium" placeholder="e.g. 43" min="0" max="300" step="0.1" />
+              <span class="unit-badge">mg/kg</span>
+            </div>
+            <span class="field-hint" id="hintK">Typical range: 0 – 300</span>
+          </div>
+
+          <!-- Temperature -->
+          <div class="form-group">
+            <label for="temperature">
+              <span class="field-icon t-icon">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 2a1 1 0 00-1 1v7.586l-1.707 1.707A1 1 0 007 13.5V15a3 3 0 006 0v-1.5a1 1 0 00-.293-.707L11 11.086V3a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+              </span>
+              Temperature
+            </label>
+            <div class="input-wrap">
+              <input type="number" id="temperature" name="temperature" placeholder="e.g. 20.9" min="-10" max="55" step="0.1" />
+              <span class="unit-badge">°C</span>
+            </div>
+            <span class="field-hint" id="hintTemp">Typical range: -10 – 55°C</span>
+          </div>
+
+          <!-- Humidity -->
+          <div class="form-group">
+            <label for="humidity">
+              <span class="field-icon h-icon">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9A7 7 0 015.05 4.05zM10 3a7 7 0 100 14A7 7 0 0010 3z" clip-rule="evenodd"/><path d="M10 6v1m0 6v1m-4-4h1m6 0h1" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              Humidity
+            </label>
+            <div class="input-wrap">
+              <input type="number" id="humidity" name="humidity" placeholder="e.g. 82" min="0" max="100" step="0.1" />
+              <span class="unit-badge">%</span>
+            </div>
+            <span class="field-hint" id="hintHum">Typical range: 0 – 100%</span>
+          </div>
+
+          <!-- pH -->
+          <div class="form-group">
+            <label for="ph">
+              <span class="field-icon ph-icon">pH</span>
+              Soil pH
+            </label>
+            <div class="input-wrap">
+              <input type="number" id="ph" name="ph" placeholder="e.g. 6.5" min="0" max="14" step="0.01" />
+              <span class="unit-badge">0–14</span>
+            </div>
+            <span class="field-hint" id="hintPh">Typical range: 3.5 – 9.0</span>
+          </div>
+
+          <!-- Rainfall -->
+          <div class="form-group">
+            <label for="rainfall">
+              <span class="field-icon r-icon">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M5.5 16a3.5 3.5 0 01-.369-6.98 4 4 0 117.753-1.977A4.5 4.5 0 1113.5 16h-8z"/></svg>
+              </span>
+              Rainfall
+            </label>
+            <div class="input-wrap">
+              <input type="number" id="rainfall" name="rainfall" placeholder="e.g. 202" min="0" max="4000" step="0.1" />
+              <span class="unit-badge">mm</span>
+            </div>
+            <span class="field-hint" id="hintRain">Typical range: 20 – 3000 mm</span>
+          </div>
+
+        </div>
+
+        <!-- Error Banner -->
+        <div class="error-banner" id="errorBanner" role="alert" aria-live="polite" style="display:none;">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          <span id="errorMessage">Something went wrong.</span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-actions">
+          <button class="btn-predict" id="predictBtn" type="button">
+            <span class="btn-text">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+              Analyze Crop
+            </span>
+            <span class="btn-spinner" id="btnSpinner">
+              <svg class="spinner-svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-dasharray="30 70" stroke-linecap="round"/></svg>
+              Analyzing...
+            </span>
+          </button>
+          <button class="btn-reset" id="resetBtn" type="button">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== RESULTS ======================== -->
+    <div class="container results-container" id="results" style="display:none;">
+      <div class="soil-strata-marker"></div>
+
+      <!-- Success Banner -->
+      <div class="success-banner" id="successBanner">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        <span>Analysis complete! Here are your top crop recommendations.</span>
+      </div>
+
+      <div class="section-label">Step 02 — Results</div>
+      <h2 class="section-title">Top 3 Crop Predictions</h2>
+      <p class="section-sub">Based on your soil and climate data, our AI model recommends the following crops.</p>
+
+      <!-- Results Split Grid (Cards + Chart side-by-side) -->
+      <div class="results-split-wrapper">
+        <!-- Prediction Cards -->
+        <div class="prediction-grid" id="predictionGrid">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-card" style="margin-bottom: 0;">
+          <div class="chart-header">
+            <div>
+              <div class="section-label" style="margin-bottom:4px; text-align: left;">Confidence Analysis</div>
+              <h3 class="chart-title" style="font-family: var(--font-display); font-weight:800; font-size:1.25rem; color: var(--ink-900);">Prediction Confidence Chart</h3>
+            </div>
+            <div class="chart-legend" id="chartLegend"></div>
+          </div>
+          <div class="chart-wrap" style="position: relative; height: 260px;">
+            <canvas id="cropChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- NPK Target Prescription Cards -->
+      <div class="advisory-card-wrap" id="advisoryWrap" style="display:none; margin-top:40px; margin-bottom:40px;">
+        <div class="soil-strata-marker"></div>
+        <div class="section-label">Step 03 — Agronomical Prescriptions</div>
+        <h2 class="section-title">AI Soil Diagnostics & Prescription Advisory</h2>
+        <p class="section-sub">Computed balanced mineral target thresholds and calculated customized fertilizer recipe cards for optimal growth.</p>
+        
+        <div class="advisory-grid" id="advisoryGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:24px; margin-top:20px;">
+          <!-- Injected dynamically by JS -->
+        </div>
+      </div>
+
+    </div><!-- /results-container -->
+  </div><!-- /soilTabContent -->
+
+    <!-- ======================== LEAF DIAGNOSIS TAB ======================== -->
+    <div id="diseaseTabContent" class="tab-content" style="display: none;">
+      <div class="container">
+        <div class="soil-strata-marker"></div>
+        <div class="section-label" id="lblStepDisease">Step 01 — Leaf Upload</div>
+        <h2 class="section-title" id="lblTitleDisease">AI Leaf Disease Diagnosis</h2>
+        <p class="section-sub" id="lblSubDisease">Upload a clear photo of the infected crop leaf or snap a picture using your camera for instant diagnosis and treatments.</p>
+        
+        <!-- Camera Stream Viewport -->
+        <div id="cameraContainer" style="display:none; flex-direction:column; align-items:center; gap:16px; margin-bottom:24px; border:2px solid var(--indigo-900); border-radius:var(--radius-md); padding:20px; background:var(--parchment-100);">
+          <video id="cameraVideo" autoplay playsinline style="width:100%; max-width:440px; height:auto; border-radius:var(--radius-sm); border:2px solid var(--indigo-900); background:#000;"></video>
+          <div style="display:flex; gap:12px;">
+            <button class="btn-predict" id="captureBtn" type="button">Capture Frame</button>
+            <button class="btn-reset" id="closeCameraBtn" type="button">Close Camera</button>
+          </div>
+        </div>
+
+        <div class="form-card" style="position:relative; margin-bottom: 40px; padding: 40px;">
+          <!-- Drag and drop zone -->
+          <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon-wrap" style="display: flex; justify-content: center; margin-bottom: 16px; color: var(--indigo-700);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:48px; height:48px; stroke-linecap:round; stroke-linejoin:round;">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+              </svg>
+            </div>
+            <h4 id="lblUploadClick" style="font-family: var(--font-display); font-weight: 700; color: var(--gray-800); font-size: 1.05rem; margin-bottom: 6px;">Click or Drag & Drop Leaf Image Here</h4>
+            <p id="lblUploadFormats" style="font-size: 0.78rem; color: var(--gray-400);">Supports JPG, PNG, WEBP (Max 5MB)</p>
+            <input type="file" id="diseaseFile" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+          </div>
+
+          <!-- Start Web Camera option -->
+          <div style="display:flex; justify-content:center; margin-top:20px;">
+            <button class="btn-predict" id="webcamBtn" type="button" style="height:36px; padding:0 16px; font-size:0.8rem; box-shadow:none; display:inline-flex; align-items:center; gap:8px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px; height:14px; stroke-linecap:round; stroke-linejoin:round;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span id="webcamBtnText">Start Web Camera</span>
+            </button>
+          </div>
+
+          <!-- Image Preview Area -->
+          <div class="preview-area" id="previewArea" style="display:none; margin-top: 24px; text-align: center;">
+            <img id="leafPreview" style="max-height: 240px; max-width: 100%; border-radius: var(--radius-md); border: 2px solid var(--gray-200); box-shadow: var(--shadow-sm);" />
+            <div style="margin-top: 24px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+              <button class="btn-predict" id="diagnoseBtn" type="button" style="margin: 0; padding: 0 28px; height: 48px; border-radius: var(--radius-md); min-width: 160px;">
+                <span class="btn-text">Diagnose Leaf 🔍</span>
+                <span class="btn-spinner" id="diagnoseSpinner" style="display:none;">
+                  <svg class="spinner-svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-dasharray="30 70" stroke-linecap="round"/></svg>
+                  Scanning...
+                </span>
+              </button>
+              <button class="btn-reset" id="cancelDiseaseBtn" type="button" style="height: 48px; border-radius: var(--radius-md);">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disease Diagnosis Result Card -->
+        <div class="form-card" id="diseaseResultCard" style="display:none; margin-bottom: 40px; border-left: 5px solid var(--green-600); animation: slideDown 0.3s ease; padding: 36px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--gray-200); padding-bottom:16px; margin-bottom:16px;">
+            <div>
+              <h3 id="diseaseName" style="font-family:var(--font-display); font-weight:800; font-size:1.35rem; color:var(--gray-900);">Healthy Leaf</h3>
+              <p style="font-size:0.75rem; color:var(--gray-400); font-weight:600; margin-top:2px;">Diagnostic Confidence: <span id="diseaseConfidence">98%</span></p>
+            </div>
+            <!-- Speak Button -->
+            <button class="btn-reset speak-btn" id="speakDiseaseBtn" type="button" style="height:38px; width:38px; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; margin:0; border:1px solid var(--gray-200); cursor:pointer;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px; height:18px; stroke-linecap:round; stroke-linejoin:round;"><path d="M11 5 6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+          </div>
+          
+          <div class="metrics-row" style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:20px;">
+            <div style="flex:1; min-width:100px; background:var(--gray-50); border:1px solid var(--gray-200); border-radius:8px; padding:12px; text-align:center;">
+              <span style="font-size:0.7rem; color:var(--gray-400); font-weight:700; text-transform:uppercase; letter-spacing: 0.04em;">Healthy Green</span>
+              <h4 id="metricGreen" style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; color:#16a34a; margin-top:4px;">98%</h4>
+            </div>
+            <div style="flex:1; min-width:100px; background:var(--gray-50); border:1px solid var(--gray-200); border-radius:8px; padding:12px; text-align:center;">
+              <span style="font-size:0.7rem; color:var(--gray-400); font-weight:700; text-transform:uppercase; letter-spacing: 0.04em;">Yellow Mildew</span>
+              <h4 id="metricYellow" style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; color:#ca8a04; margin-top:4px;">1%</h4>
+            </div>
+            <div style="flex:1; min-width:100px; background:var(--gray-50); border:1px solid var(--gray-200); border-radius:8px; padding:12px; text-align:center;">
+              <span style="font-size:0.7rem; color:var(--gray-400); font-weight:700; text-transform:uppercase; letter-spacing: 0.04em;">Necrotic Spot</span>
+              <h4 id="metricNecrosis" style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; color:#b91c1c; margin-top:4px;">1%</h4>
+            </div>
+          </div>
+
+          <h4 style="font-family:var(--font-display); font-weight:700; font-size:0.95rem; color:var(--gray-800); margin-bottom:6px;">Recommended Treatments & Remedies:</h4>
+          <p id="diseaseRemedy" style="font-size:0.88rem; color:var(--gray-600); line-height:1.6; margin:0; font-weight:500;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== MANDI PRICES TAB ======================== -->
+    <div id="mandiTabContent" class="tab-content" style="display: none;">
+      <div class="container">
+        <div class="soil-strata-marker"></div>
+        <div class="section-label" id="lblStepMandi">Step 01 — Market Feeds</div>
+        <h2 class="section-title" id="lblTitleMandi">Mandi Market Prices (Live Trends)</h2>
+        <p class="section-sub" id="lblSubMandi">View wholesale commodity rates in regional markets (Mandis) of India to negotiate the best price for your produce.</p>
+
+        <!-- Mandi price list panel -->
+        <div class="form-card" style="margin-bottom: 40px; padding: 36px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 24px; border-bottom:1px solid var(--gray-200); padding-bottom:14px;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--gray-500); text-transform:uppercase; letter-spacing:0.04em;">Live Commodity Feeds</span>
+            <button class="btn-reset" id="refreshMandiBtn" type="button" style="height:32px; padding:0 12px; font-size:0.75rem; border-radius:6px; margin:0; display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--gray-200); cursor:pointer; font-weight:600; color:var(--gray-700); transition:0.2s;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px; height:12px; stroke-linecap:round; stroke-linejoin:round;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              Refresh Feeds
+            </button>
+          </div>
+
+          <div id="mandiPricesGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:18px;">
+            <!-- Mandi cards will be injected here by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="logo-mark" style="width:32px;height:32px;">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="18" fill="var(--green-600)"/>
+            <path d="M18 8C18 8 10 14 10 20C10 24.4 13.6 28 18 28C22.4 28 26 24.4 26 20C26 14 18 8 18 8Z" fill="white" opacity="0.9"/>
+            <path d="M18 14V28" stroke="var(--green-600)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M18 20L14 16" stroke="var(--green-600)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M18 22L22 18" stroke="var(--green-600)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>CropIQ</span>
+      </div>
+      <p class="footer-copy">
+  Crafted with code & curiosity by <strong>LexonPro</strong> —
+  <a href="https://github.com/LexonPro" target="_blank" rel="noopener noreferrer" class="footer-link">
+    Explore my projects ↗
+  </a>
+</p>
+      <p class="footer-tagline">Empowering farmers with AI-driven agricultural intelligence.</p>
+      <div class="footer-links" style="display:flex; justify-content:center; gap:20px; margin-top:12px; font-size:0.8rem;">
+        <a href="#privacy" style="color:var(--gray-400); text-decoration:none;">Privacy Policy</a>
+        <span style="color:var(--gray-300);">•</span>
+        <a href="#terms" style="color:var(--gray-400); text-decoration:none;">Terms of Service</a>
+        <span style="color:var(--gray-300);">•</span>
+        <a href="mailto:support@cropiq.com" style="color:var(--gray-400); text-decoration:none;">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== SIGN IN REQUIRED MODAL ====== -->
+  <div class="modal-overlay" id="loginRequiredModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+      <button class="modal-close" id="closeLoginModalBtn" type="button" aria-label="Close modal">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+      </button>
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+        </svg>
+      </div>
+      <h3 class="modal-title" id="loginModalTitle">Sign in Required</h3>
+      <p class="modal-sub">Create an account or sign in to access AI-powered crop and environmental recommendations.</p>
+      <a href="login.html" class="auth-submit-btn" style="margin-top: 12px; text-decoration: none;">
+        Sign In / Create Account
+      </a>
+    </div>
+  </div>
+
+
+
+  <link rel="stylesheet" href="auth.css?v=5.0.0" />
+  <script src="auth-gate.js?v=5.0.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" integrity="sha384-e6nUZLBkQ86NJ6TVVKAeSaK8jWa3NhkYWZFomE39AvDbQWeie9PlQqM3pmYW5d1g" crossorigin="anonymous"></script>
+  <script src="script.js?v=5.0.0"></script>
+</body>
+</html>
